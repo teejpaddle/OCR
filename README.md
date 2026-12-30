@@ -15,6 +15,14 @@ npm run dev
 
 `npm test` runs the extraction tests. `npm run build` writes a static site to `dist/`, which any static host can serve.
 
+## Publish it
+
+```bash
+npm run deploy
+```
+
+This tests and builds the site, then pushes the result to the `gh-pages` branch. GitHub Pages must be set to serve that branch from `/ (root)`.
+
 ## How it works
 
 | File | Job |

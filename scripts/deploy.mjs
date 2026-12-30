@@ -13,7 +13,8 @@ try {
   git(['init', '-q', '-b', 'gh-pages'], { cwd });
   git(['add', '-A', '-f'], { cwd });
   git(['commit', '-q', '-m', 'Publish site'], { cwd });
-  git(['push', '--force', remote, 'gh-pages'], { cwd });
+  // The build is larger than git's default HTTP buffer, which GitHub answers with a 400.
+  git(['-c', 'http.postBuffer=104857600', 'push', '--force', remote, 'gh-pages'], { cwd });
 } finally {
   rmSync('dist/.git', { recursive: true, force: true });
 }
